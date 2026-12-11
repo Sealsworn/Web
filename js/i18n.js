@@ -160,8 +160,8 @@
   "En desarrollo": "In development",
   "Gracias por formar parte de esta aventura": "Thank you for being part of this adventure",
   "Todos los derechos reservados.": "All rights reserved.",
-  "© 2024–2026 ManubeX — Todos los derechos reservados.": "© 2024–2026 ManubeX — All rights reserved.",
-  "SEALSWORN es un desarrollo independiente. El contenido de esta web no puede reproducirse sin permiso.": "SEALSWORN is an independent game. Content from this website may not be reproduced without permission."
+  "© 2024–2026 Farga Studios — Todos los derechos reservados.": "© 2024–2026 Farga Studios — All rights reserved.",
+  "SEALSWORN es un desarrollo independiente de Farga Studios. El contenido de esta web no puede reproducirse sin permiso.": "SEALSWORN is an independent game developed by Farga Studios. Content from this website may not be reproduced without permission."
 };
   const originals = new WeakMap();
   const attrOriginals = new WeakMap();

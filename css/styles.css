@@ -298,6 +298,13 @@ nav a.active:after{content:"";height:3px;background:var(--blue);position:absolut
   line-height:1.5;
 }
 .footer-legal p{margin:0 0 4px}
+.footer-studio{float:right;margin:0 0 10px 24px}
+.footer-studio img{display:block;width:150px;max-width:100%;height:auto;opacity:.9}
+.footer-legal::after{content:"";display:block;clear:both}
+@media(max-width:600px){
+  .footer-studio{float:none;margin:0 0 14px}
+  .footer-studio img{width:135px}
+}
 
 /* Notas última versión (details nativo) */
 .latest-notes{
