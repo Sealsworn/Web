@@ -5,7 +5,7 @@
 
 **SEALSWORN** es un juego independiente de acción y rol en 2D, ambientado en un mundo de fantasía medieval oscura. Explora una fortaleza llena de peligros, enfréntate a sus enemigos y descubre sus secretos.
 
-**[🌐 Web oficial](https://sealsworn.pages.dev/)** · **[⚔️ Descargar para Windows](https://sealsworn.pages.dev/#inicio)** · **[𝕏 Novedades en X](https://x.com/Sealsworn)**
+**[🌐 Web oficial](https://sealsworn.pages.dev/)** · **[⚔️ Descargar para Windows](https://sealsworn.pages.dev/#inicio)** · **[𝕏 Novedades en X](https://x.com/FargaStudios)**
 
 ## Acerca de este repositorio
 
@@ -29,7 +29,7 @@ Sitio estático construido con HTML, CSS y JavaScript, sin proceso de compilaci�
 ## Enlaces
 
 - [Web oficial](https://sealsworn.pages.dev/)
-- [X · @Sealsworn](https://x.com/Sealsworn)
+- [X · @FargaStudios](https://x.com/FargaStudios)
 - [Historial de versiones y archivos](https://github.com/Sealsworn/Downloads/releases)
 
 ---
