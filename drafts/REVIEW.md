@@ -1,20 +1,43 @@
-# Revisión jurídica 0.25 — no publicar
+# SEALSWORN 0.25 — revisión de cumplimiento (interna, no publicar)
+27/12/2026. Revisión documental preliminar, no certificación jurídica. No se exige consulta profesional preventiva como puerta de lanzamiento; escalar dudas materiales no resueltas.
 
-Seleccionar A (Cloudflare) únicamente tras validar integración y contrato; B (sin envíos) únicamente tras confirmar bloqueo de telemetría, errores y reportes. Mantener URLs públicas actuales hasta aprobación. Copiar la pareja elegida a raíz, resolver conflictos con main y comprobar enlaces y CSS. No fusionar automáticamente.
+## Decisiones y fundamento
+1. Responsable: persona física que opera como Farga Studios; identificar nombre y contacto en privacidad (RGPD 13). LSSI art. 10: determinar si existe actividad económica directa o indirecta; gratuidad no basta para excluirla. Si aplica, completar domicilio, NIF y demás información exigible antes de publicar; no inventar ni publicar domicilio privado sin autorización.
+2. Telemetría y errores automáticos: consentimiento específico (RGPD 6.1.a, 7), apagado por defecto, retirada sencilla, acreditar versión del aviso y elección. Reportes voluntarios: consentimiento informado independiente al enviar; captura opcional preferiblemente desmarcada, advertir sobre texto y datos incidentales. Actualizaciones y seguridad: interés legítimo sujeto a documentar necesidad, alternativas y ponderación; explicar IP y opción de desactivar actualizaciones. Discord: activación informada separada, cliente local PC; datos de cuenta devueltos no usados, guardados ni reenviados según informe 30.22f. Correspondencia: gestionar solicitudes según finalidad, obligación legal para derechos.
+3. Menores: LOPDGDD art. 7 establece umbral español de 14 años; RGPD art. 8 permite umbrales nacionales 13–16. Mantener política conservadora de 16 para consentimiento propio, sin afirmar que sea el umbral español. Aplicar también a reportes y Discord, contemplar requisitos locales y del proveedor; valorar mecanismos proporcionados de comprobación, sin recoger fecha de nacimiento innecesariamente.
+4. Cloudflare: DPA v6.4 (3 abril 2026) contempla acuerdos self-serve; verificar aceptación y cobertura de servicios concretos, subencargados, transferencias y garantías del capítulo V. D1 UE no implica procesamiento exclusivamente europeo. Si no se acredita, usar escenario B sin envíos.
+5. Retención propuesta 180 días informes, 90 capturas, justificar por ciclo de depuración; verificar borrado real, notas de triage y copias recuperables. Derechos por correo, identificación proporcionada mediante ID de instalación o reporte; responder en un mes salvo extensión legal motivada. No exigir DNI por defecto. No conservar datos identificables innecesarios. No migrar datos históricos sin base válida.
+6. Web: revisar cookies y almacenamiento local efectivos, incluidos terceros. Solo consentimiento previo para tecnologías no exentas conforme LSSI 22.2 cuando aplique; no instalar banner innecesario. Condiciones: preservar derechos imperativos, no excluir responsabilidad indiscriminadamente. Revisar normativa de consumo si se ofrece contenido digital a cambio de datos personales, aunque sea gratuito.
+7. Mantener registro sencillo y análisis de riesgos (RGPD 30, 32, 35). No se aprecia obligación evidente de DPD por la información disponible (37), ni se concluye ausencia de EIPD sin evaluar seguimiento, menores, volumen y combinación de datos. Documentar evaluación antes de activar telemetría. Brechas: contener, documentar, evaluar riesgo, notificar AEPD en 72 horas cuando proceda y afectados si alto riesgo (33–34).
 
-## Fuentes del proveedor
-- https://www.cloudflare.com/cloudflare-customer-dpa/
-- https://www.cloudflare.com/cloudflare-customer-scc/
-- https://blog.cloudflare.com/iso-27701-privacy-certification/ (indica cobertura de clientes gratuitos y de pago).
+## Registro inicial de actividades
+Responsable y contacto: los aprobados en política; confirmar dirección de contacto. Interesados: jugadores y visitantes. Sin cuentas ni pagos según inventario.
+| Actividad | Datos | Finalidad/base propuesta | Destinatarios | Retención |
+|---|---|---|---|---|
+| Telemetría A | IDs instalación/sesión/partida, juego, dispositivo, rendimiento, errores | Mejora y diagnóstico / consentimiento | Cloudflare | 180 días, copias según servicio |
+| Reportes A | Texto, ID reporte, contexto, dispositivo, captura opcional; IDs adicionales si telemetría activa | Diagnóstico / consentimiento independiente | Cloudflare | 180 días, captura 90 |
+| Actualizaciones A/B | IP y metadatos de conexión | Consulta versión / interés legítimo a ponderar | GitHub | Según proveedor |
+| Discord A/B | Actividad, zona, mazmorra, tiempo, PID, botón | Presencia / consentimiento | Cliente Discord y servicio Discord | Según proveedor |
+| Web A/B | IP y metadatos técnicos | Entrega y seguridad / interés legítimo a ponderar | Cloudflare Pages | Confirmar registros |
+| Contacto A/B | Correo, contenido, ID si necesario | Soporte o derechos / finalidad correspondiente | Proveedor de correo | Mientras necesario; fijar revisión |
+Medidas: HTTPS, acceso restringido y MFA, minimización, límites de recepción, eliminación y pruebas de restauración. Confirmar implantación; no presentar medidas propuestas como existentes.
 
-## Preguntas para abogado
-1. Identificación exigible por RGPD y LSSI para desarrollador individual gratuito; domicilio y NIF cuando procedan.
-2. Confirmar bases jurídicas de actualizaciones, reportes voluntarios, Discord, web y correspondencia; consentimiento y retirada efectivos.
-3. Menores: suficiencia del aviso de 16 años, consentimiento parental cuando corresponda y reportes independientes.
-4. Confirmar DPA aplicable a cuenta gratuita y Workers/D1/Pages/Access, entidad contratante, subencargados, SCC y evaluación de transferencias; jurisdicción UE de D1 no garantiza procesamiento exclusivamente europeo.
-5. Revisar plazos 180/90, copias Time Travel, notas de diagnóstico, derechos y verificación proporcionada; conservación de correspondencia y registros del proveedor.
-6. Revisar aviso legal, condiciones, cookies/localStorage, servicios CDN, solicitudes GitHub, registros de alojamiento y normativa de consumidores.
-7. Registro de actividades, evaluación de riesgos, necesidad de EIPD y procedimiento de brechas.
+## Riesgos y controles mínimos
+- Identificación incidental por captura/ruta/texto: aviso, minimización, acceso limitado, borrado.
+- Correlación por ID persistente: no divulgar, limitar acceso y plazo.
+- Menores: opciones apagadas, aviso claro y comprobación proporcionada.
+- Acceso indebido/abuso del receptor: autenticación administrativa, límites, interruptor, logs sin payload.
+- Transferencias: verificar DPA, garantías y ubicación; no afirmar exclusividad UE.
+- Derechos: comprobar eliminación de todos los registros relacionados y copias según ciclo.
+- Revisar evaluación al crecer, monetizar, incorporar cuentas o ampliar datos.
 
 ## Puerta de lanzamiento
-Confirmar inventario final con PM/Code, ausencia de envíos a Google en A/B, pruebas de retirada, borrado y acceso, código de reporte, configuración real de alojamiento y consentimiento. Confirmar textos ES/EN, revisión jurídica y aprobación de Manu. Los borradores no acreditan cumplimiento.
+PM/Code confirma escenario A o B, inventario final, ausencia de envíos a Google, consentimiento/retirada, derechos, borrado y seguridad; verificar configuración web y contratos, cerrar dudas LSSI y menores. Copiar solo pareja de documentos elegida a raíz, revisar ES/EN, CSS y enlaces; aprobación Manu antes de fusionar. Mantener URLs públicas actuales. No publicar este documento interno ni variantes no elegidas.
+
+## Fuentes
+- RGPD: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+- LOPDGDD: https://www.boe.es/eli/es/lo/2018/12/05/3
+- LSSI: https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758
+- AEPD: https://www.aepd.es/guias-y-herramientas/herramientas/facilita-rgpd
+- Cloudflare DPA: https://www.cloudflare.com/cloudflare-customer-dpa/
+- Cloudflare SCC: https://www.cloudflare.com/cloudflare-customer-scc/
