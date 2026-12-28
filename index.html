@@ -11,95 +11,134 @@
     }
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#030d19">
+  <meta name="theme-color" content="#09121c">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta property="og:site_name" content="SEALSWORN">
-  <meta name="description" content="SEALSWORN: versiones de prueba y novedades de un juego de acción y rol en 2D.">
-  <title>SEALSWORN</title>
-  <link rel="icon" href="favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="css/styles.css?v=farga-20261211">
+  <meta name="description" content="Nadie ha vuelto de la fortaleza de Vharun. Entra en las criptas de Caelmor en SEALSWORN, un juego de acción y rol en 2D. Demo gratis para Windows y Android.">
+  <title>SEALSWORN · Farga Studios</title>
+  <meta property="og:image" content="https://sealsworn.pages.dev/assets/images/caelmor.webp">
+  <link rel="icon" href="favicon.ico?v=b1" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=b1">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=b1">
+  <link rel="apple-touch-icon" sizes="256x256" href="apple-touch-icon.png?v=b1">
+  <link rel="stylesheet" href="css/fonts.css?v=0b2af78d7f">
+  <link rel="stylesheet" href="css/styles.css?v=codice-1">
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="#inicio">
-    <img class="brand-icon" src="assets/icons/game_icon_32.png" width="28" height="28" alt="">
-    SEALSWORN
-  </a>
-  <nav>
-    <a class="active" href="#inicio">Inicio</a>
-    <a href="#trailer" id="trailer-nav" hidden>Tráiler</a>
+  <a class="brand" href="#inicio"><img src="assets/images/farga-studios-logo.png" alt="Farga Studios" width="150" height="39"></a>
+  <nav id="navigation" aria-label="Principal">
+    <a aria-current="location" href="#inicio">Inicio</a>
+    <a href="#juego">El juego</a>
     <a href="#capturas">Capturas</a>
     <a href="#versiones">Versiones</a>
-    <a href="#probar">Cómo probar</a>
-    <a href="#informacion">Información</a>
-    <a class="social-x" href="https://x.com/FargaStudios" target="_blank" rel="noopener noreferrer" aria-label="SEALSWORN en X (@FargaStudios)" title="SEALSWORN en X (@FargaStudios)"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.828L0 1.154h7.594l5.243 6.932 6.064-6.933Zm-1.29 19.49h2.039L6.486 3.24H4.298l13.313 17.402Z"/></svg><span class="social-x-label">X</span></a>
-    <a id="github-link" href="https://github.com/Sealsworn/Downloads" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+    <a href="#probar">Guía</a>
   </nav>
-  <div class="language-picker" role="group" aria-label="Idioma / Language"><button type="button" data-language="es" aria-label="Español" aria-pressed="true">ES</button><button type="button" data-language="en" aria-label="English" aria-pressed="false">EN</button></div>
+  <div class="tools">
+    <a class="social-x" href="https://x.com/FargaStudios" target="_blank" rel="noopener noreferrer" aria-label="SEALSWORN en X (@FargaStudios)" title="SEALSWORN en X (@FargaStudios)"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.828L0 1.154h7.594l5.243 6.932 6.064-6.933Zm-1.29 19.49h2.039L6.486 3.24H4.298l13.313 17.402Z"/></svg></a>
+    <a id="github-link" aria-label="GitHub" href="https://github.com/Sealsworn/Downloads" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.13c-3.09.67-3.74-1.31-3.74-1.31-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.71-1.49-2.47-.28-5.06-1.24-5.06-5.49 0-1.21.43-2.2 1.15-2.97-.12-.28-.5-1.41.11-2.93 0 0 .94-.3 3.05 1.13a10.5 10.5 0 0 1 5.56 0c2.11-1.43 3.04-1.13 3.04-1.13.61 1.52.23 2.65.12 2.93.72.77 1.14 1.76 1.14 2.97 0 4.26-2.59 5.21-5.07 5.49.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg></a>
+    <div class="language-picker" role="group" aria-label="Idioma / Language">
+      <button type="button" data-language="es" aria-label="Español" aria-pressed="true">ES</button>
+      <span>/</span>
+      <button type="button" data-language="en" aria-label="English" aria-pressed="false">EN</button>
+    </div>
+    <button id="menu" aria-expanded="false" aria-controls="navigation" aria-label="Menú"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+  </div>
 </header>
-
 <main>
   <section class="hero" id="inicio">
-    <div class="hero-art" role="img" aria-label="Protagonista de SEALSWORN frente a una torre bajo un cielo nocturno"></div>
+    <img class="hero-art" src="assets/images/caelmor.webp" fetchpriority="high" alt="El héroe del pañuelo rojo ante los centinelas de Caelmor">
     <div class="hero-content">
-      <div class="game-logo">
-        <span class="logo-kicker"></span>
-        <span class="logo-title">SEALSWORN</span>
-        
-      </div>
+      <h1><img src="assets/images/sealsworn.jpg" alt="SEALSWORN"></h1>
       <p class="tagline">Todo juramento tiene un precio.</p>
-      <article class="latest-card">
-        <div class="latest-top">
-          <span class="phase-pill" id="latest-phase">EN DESARROLLO</span>
-          <span class="platform" aria-label="Disponible para Windows"><svg class="windows-logo" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false" fill="currentColor"><path d="M2 4.3 10.7 3v8.3H2V4.3Zm9.7-1.5L22 1.3v10H11.7V2.8ZM2 12.4h8.7v8.3L2 19.4v-7Zm9.7 0H22v10.3l-10.3-1.5v-8.8Z"/></svg><span>WINDOWS</span></span>
-        </div>
-        <div class="latest-version" id="latest-version">Próximamente</div>
-        <p class="latest-title" id="latest-title">La próxima aventura está en camino.</p>
-        <a class="download-button disabled" id="latest-download" href="#" aria-disabled="true">
-          <span>↓</span> DESCARGAR ÚLTIMA VERSIÓN
-        </a>
-        <div class="download-alternatives" id="download-alternatives" hidden></div>
-        <div class="release-meta">
-          <span id="latest-date">Aún no hay versiones publicadas</span>
-          <span>|</span>
-          <span id="latest-size"></span>
-        </div>
-        <details class="latest-notes" id="latest-notes" hidden>
-          <summary class="notes-toggle">
-            <span class="notes-toggle-label">Ver notas de la versión</span>
-            <span class="chevron">⌄</span>
-          </summary>
-          <div class="notes-body markdown-body" id="notes-body"></div>
-        </details>
-        <p class="load-error" id="load-error" hidden></p>
-      </article>
+      <div class="flourish" aria-hidden="true"><i></i></div>
+      <div class="actions">
+        <a class="cta red" href="#descargas" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Descargar gratis</a>
+        <a class="cta" href="#trailer" aria-haspopup="dialog"><svg width="17" height="18" viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M2 1L15 9 2 17Z"/></svg>Ver tráiler</a>
+      </div>
+      <div class="platforms">
+        <span id="windows"><svg class="windows-logo" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false" fill="currentColor"><path d="M2 4.3 10.7 3v8.3H2V4.3Zm9.7-1.5L22 1.3v10H11.7V2.8ZM2 12.4h8.7v8.3L2 19.4v-7Zm9.7 0H22v10.3l-10.3-1.5v-8.8Z"/></svg> Windows</span>
+        <span id="android"><svg width="20" height="16" viewBox="0 0 24 18" aria-hidden="true" fill="currentColor"><path d="M1 16A11 11 0 0 1 23 16Z"/><path d="M7.5 7 4 1.5M16.5 7 20 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><g fill="#09121c"><circle cx="7" cy="12" r="1.2"/><circle cx="17" cy="12" r="1.2"/></g></svg>Android</span>
+        <a id="version-link" href="#versiones">En desarrollo</a>
+      </div>
     </div>
+    <a class="down" href="#juego" aria-label="El juego"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg></a>
   </section>
 
-
-  <section class="trailer-section section-wrap" id="trailer" hidden>
-    <div class="section-heading"><h2>▶ Tráiler oficial</h2><p>Descubre SEALSWORN en acción.</p></div>
-    <div class="trailer-player"><video id="official-trailer" controls playsinline preload="none" poster="assets/images/capturas/05_gran_entrada_640.webp" aria-label="Tráiler oficial de SEALSWORN"><source src="assets/videos/Sealsworn_trailer_oficial.mp4" type="video/mp4">Tu navegador no admite la reproducción de este vídeo.</video></div>
+  <section class="intro section-wrap" id="juego">
+    <img class="banner" src="assets/images/estandarte.webp" alt="">
+    <div>
+      <p class="kicker">Acción y rol en 2D</p>
+      <h2>Las criptas de Caelmor</h2>
+      <p class="lead">Murieron hace siglos. Aún guardan la puerta.</p>
+      <p>El sello que ha contenido al Caos durante siglos se debilita. Nadie ha regresado de las expediciones anteriores. Esta vez, la orden de entrar en la fortaleza de Vharun lleva tu nombre.</p>
+      <p>Ábrete paso con la espada, derriba a los arqueros con tu arco o lanza hechizos con el grimorio. En la demo gratuita puedes explorar las criptas hasta la sala del trono y enfrentarte al Rey de los Muertos.</p>
+      <a class="read-codex" href="#codice">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
+        Hojear el Códice
+      </a>
+    </div>
+    <a href="#trailer" class="preview" aria-label="Ver tráiler" aria-haspopup="dialog">
+      <img src="assets/images/capturas/05_gran_entrada.webp" loading="lazy" alt="La gran entrada">
+      <span><svg width="17" height="18" viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M2 1L15 9 2 17Z"/></svg></span>
+    </a>
+  </section>
+  <dialog id="trailer" aria-label="Tráiler oficial">
+    <button type="button" class="close" aria-label="Cerrar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <video id="official-trailer" controls playsinline preload="none" poster="assets/images/capturas/05_gran_entrada_640.webp" aria-label="Tráiler oficial de SEALSWORN"><source src="assets/videos/Sealsworn_trailer_oficial.mp4" type="video/mp4">Tu navegador no admite la reproducción de este vídeo.</video>
+  </dialog>
+  <dialog id="descargas" aria-labelledby="download-title">
+    <button type="button" class="close" aria-label="Cerrar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <h2 id="download-title">Descargar gratis</h2>
+    <p id="build-label" class="kicker"></p>
+    <p id="release-status" role="status">Consultando la última versión…</p>
+    <div id="files" aria-live="polite"></div>
+    <a href="https://github.com/Sealsworn/Downloads/releases" target="_blank" rel="noopener">Todas las descargas en GitHub ↗</a>
+  </dialog>
+  <section class="section-wrap" id="codice" aria-labelledby="codex-heading">
+    <h2 id="codex-heading">Páginas del Códice</h2>
+    <p class="codex-intro">¿A quién defendían los arqueros que ahora te disparan? En las criptas hay 37 escritos. El Códice te permite ordenar las cartas, los diarios y las crónicas por fecha para reconstruir la caída de Caelmor.</p>
+    <div class="codex-book">
+      <div class="codex-tabs" role="tablist" aria-labelledby="codex-heading" hidden>
+        <button type="button" role="tab" id="folio-0" aria-controls="page-0" aria-selected="true" tabindex="0"><span aria-hidden="true">I</span>Bestiario</button>
+        <button type="button" role="tab" id="folio-1" aria-controls="page-1" aria-selected="false" tabindex="-1"><span aria-hidden="true">II</span>Habitantes</button>
+        <button type="button" role="tab" id="folio-2" aria-controls="page-2" aria-selected="false" tabindex="-1"><span aria-hidden="true">III</span>Pergaminos</button>
+        <button type="button" role="tab" id="folio-3" aria-controls="page-3" aria-selected="false" tabindex="-1"><span aria-hidden="true">IV</span>Expedición</button>
+      </div>
+      <div class="codex-pages">
+        <article id="page-0">
+          <h3>Arquero esqueleto</h3>
+          <div class="flourish" aria-hidden="true"><i></i></div>
+          <blockquote>Hubo un tiempo en que sus flechas cubrían la retirada de las familias que abandonaban la ciudad. Ahora custodian las galerías de un reino enterrado, sin recordar a quién defendían ni por qué aprendieron a tensar sus arcos.</blockquote>
+        </article>
+        <article id="page-1">
+          <h3>Comerciante</h3>
+          <div class="flourish" aria-hidden="true"><i></i></div>
+          <blockquote>El reino desapareció hace siglos, pero sus comerciantes todavía esperan al siguiente cliente.</blockquote>
+        </article>
+        <article id="page-2">
+          <h3>Una vida tranquila</h3>
+          <div class="flourish" aria-hidden="true"><i></i></div>
+          <blockquote>El otro día la encontré en el patio, con los ojos cerrados y las manos extendidas sobre un montón de leña. Permaneció allí hasta que oscureció. Cuando le pregunté qué hacía, me respondió que la magia requería paciencia.</blockquote>
+          <cite>Un padre escribe a su hermano sobre su hija, antes de la Gran Guerra</cite>
+        </article>
+        <article id="page-3">
+          <h3>Orden de expedición</h3>
+          <div class="flourish" aria-hidden="true"><i></i></div>
+          <blockquote>No sois el primero a quien se le confía esta empresa. Otros fueron enviados antes que vos. Ninguno ha regresado.</blockquote>
+        </article>
+      </div>
+    </div>
   </section>
   <section class="gallery-section section-wrap" id="capturas">
-    <div class="section-heading"><h2><span class="list-symbol">▣</span> Capturas del juego</h2><p>Imágenes de SEALSWORN en desarrollo.</p></div>
-    <p class="gallery-status" id="gallery-status" aria-live="polite"></p>
-    <div class="gallery-grid" id="gallery-grid">
-      <button class="shot shot-wide" type="button" data-full="assets/images/capturas/01_torbellino_cementerio.webp"><img src="assets/images/capturas/01_torbellino_cementerio_640.webp" alt="Torbellino en el cementerio" width="640" height="360" loading="lazy"><span class="shot-caption">Torbellino en el cementerio</span></button>
-      <button class="shot" type="button" data-full="assets/images/capturas/02_nova_circulo_nigromante.webp"><img src="assets/images/capturas/02_nova_circulo_nigromante_640.webp" alt="Nova en el círculo del nigromante" width="640" height="360" loading="lazy"><span class="shot-caption">Nova en el círculo del nigromante</span></button>
-      <button class="shot" type="button" data-full="assets/images/capturas/03_lluvia_flechas_galeria.webp"><img src="assets/images/capturas/03_lluvia_flechas_galeria_640.webp" alt="Lluvia de flechas" width="640" height="360" loading="lazy"><span class="shot-caption">Lluvia de flechas</span></button>
-      <button class="shot" type="button" data-full="assets/images/capturas/04_rayo_mausoleo.webp"><img src="assets/images/capturas/04_rayo_mausoleo_640.webp" alt="Rayo en el mausoleo" width="640" height="360" loading="lazy"><span class="shot-caption">Rayo en el mausoleo</span></button>
-    </div>
+    <h2>Capturas del juego</h2>
+    <div class="gallery-grid" id="gallery-grid"></div>
     <div class="gallery-actions"><button type="button" class="show-all-releases" id="gallery-toggle" hidden>Ver todas las capturas</button></div>
   </section>
   <dialog class="shot-viewer" id="shot-viewer" aria-label="Captura ampliada">
     <div class="shot-viewer-media">
-      <img id="shot-viewer-img" alt="">
+      <img id="shot-viewer-img" data-no-translate alt="">
       <button class="shot-viewer-prev" type="button" aria-label="Captura anterior">‹</button>
       <button class="shot-viewer-next" type="button" aria-label="Captura siguiente">›</button>
     </div>
@@ -107,63 +146,36 @@
     <button class="shot-viewer-close" type="button" aria-label="Cerrar captura">✕</button>
   </dialog>
 
-  <section class="social-section section-wrap" id="redes" aria-labelledby="social-heading">
-    <div class="social-inner">
-      <div class="section-heading"><h2 id="social-heading">Síguenos en redes</h2><p>Noticias, avances y novedades del desarrollo de SEALSWORN.</p></div>
-      <div class="social-links">
-        <a class="social-link" href="https://x.com/FargaStudios" target="_blank" rel="noopener noreferrer" aria-label="SEALSWORN en X, @FargaStudios"><svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.828L0 1.154h7.594l5.243 6.932 6.064-6.933Zm-1.29 19.49h2.039L6.486 3.24H4.298l13.313 17.402Z"/></svg><span>X · @FargaStudios</span><span aria-hidden="true">↗</span></a>
-        <a class="social-link" href="https://github.com/Sealsworn/Downloads" target="_blank" rel="noopener noreferrer" aria-label="GitHub de SEALSWORN"><svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.13c-3.09.67-3.74-1.31-3.74-1.31-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.71-1.49-2.47-.28-5.06-1.24-5.06-5.49 0-1.21.43-2.2 1.15-2.97-.12-.28-.5-1.41.11-2.93 0 0 .94-.3 3.05 1.13a10.5 10.5 0 0 1 5.56 0c2.11-1.43 3.04-1.13 3.04-1.13.61 1.52.23 2.65.12 2.93.72.77 1.14 1.76 1.14 2.97 0 4.26-2.59 5.21-5.07 5.49.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg><span>GitHub</span><span aria-hidden="true">↗</span></a>
+
+  <section class="section-wrap" id="versiones">
+    <h2>Versiones</h2>
+    <div class="current-release" hidden>
+      <div>
+        <p class="kicker" id="latest-phase"></p>
+        <h3 id="latest-title"></h3>
+        <span id="latest-date"></span>
       </div>
+      <a class="cta red" href="#descargas" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Descargar gratis</a>
+      <details id="latest-notes" hidden>
+        <summary>Ver notas de la versión</summary>
+        <div class="markdown-body" id="notes-body"></div>
+      </details>
     </div>
-  </section>
-  <section class="versions-section section-wrap" id="versiones">
-    <div class="section-heading">
-      <h2><span class="list-symbol">☷</span> Versiones anteriores</h2>
-      <p>Consulta el historial completo de versiones.</p>
-    </div>
-    <div class="release-list" id="release-list">
-      <div class="empty-state">Las versiones publicadas aparecerán aquí.</div>
-    </div>
+    <div id="release-list"><a href="https://github.com/Sealsworn/Downloads/releases">Ver todas las versiones</a></div>
     <button class="show-all-releases" id="show-all-releases" type="button" hidden>Ver todas las versiones</button>
   </section>
 
-  <section class="info-grid section-wrap" id="probar">
-    <article class="info-card">
-      <div class="info-icon">↓</div>
-      <h3>Cómo probar</h3>
-      <p>Descarga el instalador de Windows (.exe) y sigue el asistente, o elige la versión portable (.zip) para descomprimirla y jugar sin instalar.</p>
-      <a href="#instalacion">Ver instrucciones →</a>
-    </article>
-    <article class="info-card">
-      <div class="info-icon">♧</div>
-      <h3>Controles</h3>
-      <p>Consulta los controles básicos y los atajos disponibles en la versión que estés probando.</p>
-      <a href="#controles">Ver controles →</a>
-    </article>
-    <article class="info-card">
-      <div class="info-icon">⚠</div>
-      <h3>Errores conocidos</h3>
-      <p>Revisa los problemas detectados y las limitaciones actuales antes de empezar.</p>
-      <a href="#errores">Ver errores →</a>
-    </article>
-    <article class="info-card" id="informacion">
-      <div class="info-icon">ⓘ</div>
-      <h3>Sobre el proyecto</h3>
-      <p>SEALSWORN es un juego de acción y rol en 2D, desarrollado de forma independiente con MonoGame.</p>
-      <a href="#sobre">Más información →</a>
-    </article>
-  </section>
-
-  <section class="details section-wrap">
-    <article id="instalacion">
-      <h2>Cómo instalar y ejecutar SEALSWORN</h2>
+  <section class="section-wrap" id="probar">
+    <h2 id="informacion">Guía del jugador</h2>
+    <details id="instalacion">
+      <summary>Cómo instalar y ejecutar SEALSWORN</summary>
       <p>Desde la <strong>versión 0.21.8</strong> puedes elegir entre una instalación guiada para Windows o una versión portable. Recomendamos el instalador para recibir futuras actualizaciones más fácilmente.</p>
 
       <div class="install-methods">
         <section class="install-method">
           <h3>Instalador de Windows (.exe) <span class="install-recommended">Recomendado</span></h3>
           <ol>
-            <li>En la última versión, pulsa <strong>Descargar instalador (.exe)</strong>.</li>
+            <li>En «Descargar gratis», elige el instalador de Windows (.exe).</li>
             <li>Cuando termine la descarga, abre el archivo <strong>.exe</strong>.</li>
             <li>Sigue los pasos del asistente para instalar SEALSWORN. No necesitas permisos de administrador: se instala para tu usuario de Windows.</li>
             <li>Abre el juego desde el acceso directo creado por el instalador.</li>
@@ -173,13 +185,16 @@
         <section class="install-method">
           <h3>Versión portable (.zip)</h3>
           <ol>
-            <li>Pulsa <strong>Descargar versión portable (.zip)</strong>.</li>
+            <li>En «Descargar gratis», elige la versión portable de Windows (.zip).</li>
             <li>Extrae <strong>todo el contenido</strong> del ZIP en una carpeta de tu elección; no ejecutes el juego directamente desde el archivo comprimido.</li>
             <li>Abre la carpeta extraída y ejecuta el archivo <strong>.exe del juego</strong>.</li>
           </ol>
           <p>Esta opción permite jugar sin utilizar el asistente de instalación. Conserva juntos los archivos extraídos y consulta las notas de cada versión antes de actualizar manualmente.</p>
         </section>
       </div>
+
+      <h3>Android (.apk)</h3>
+      <p>En «Descargar gratis», elige Android y abre el archivo APK en el dispositivo. Consulta las notas de la versión antes de actualizar.</p>
 
       <div class="install-warning">
         <h3>¿Windows bloquea el instalador o muestra una advertencia?</h3>
@@ -193,7 +208,7 @@
       </div>
 
       <details class="legacy-install">
-        <summary>Instalación de versiones anteriores a la 0.21.8 <span class="chevron">⌄</span></summary>
+        <summary>Instalación de versiones anteriores a la 0.21.8</summary>
         <div class="legacy-install-body">
           <p>Las versiones anteriores se distribuían como archivos ZIP, sin el nuevo asistente de instalación.</p>
           <ol>
@@ -207,15 +222,15 @@
 
       <p class="notice">SEALSWORN sigue en desarrollo. Puede haber errores o cambios importantes entre versiones. Si detectas un problema, indica la versión y qué estabas haciendo.</p>
       <h3>Compatibilidad y descarga</h3>
-      <p>Disponible para Windows. El tamaño y las descargas de los archivos se muestran junto a sus opciones de descarga. Consulta las notas de cada versión para conocer posibles requisitos adicionales.</p>
-    </article>
+      <p>El tamaño y las descargas de los archivos se muestran junto a sus opciones de descarga. Consulta las notas de cada versión para conocer posibles requisitos adicionales.</p>
+    </details>
 
-    <article id="controles" class="controls-article">
-      <h2>Controles</h2>
+    <details id="controles">
+      <summary>Controles</summary>
       <p class="controls-intro">Se puede jugar con teclado y ratón o con mando (Xbox, PlayStation, Switch Pro o Steam Deck): el juego detecta el que estás usando y cambia los iconos al momento. Todos los controles se pueden cambiar en <strong>Opciones → Controles</strong>, y en el menú de pausa tienes la lista de los que llevas puestos. Abajo, los de por defecto.</p>
       <div class="controls-layout">
         <div class="controls-col">
-          <h3 class="controls-subtitle">⌨️ Teclado y ratón</h3>
+          <h3 class="controls-subtitle">Teclado y ratón</h3>
           <div class="controls-table-wrap"><table class="controls-table"><thead><tr><th>Tecla</th><th>Acción</th></tr></thead><tbody>
             <tr><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td><td>Moverse</td></tr>
             <tr><td><kbd>Ratón</kbd></td><td>Apuntar (arco y grimorio)</td></tr>
@@ -237,7 +252,7 @@
           </tbody></table></div>
         </div>
         <div class="controls-col">
-          <h3 class="controls-subtitle">🎮 Mando <span class="controls-muted">(Xbox / PlayStation)</span></h3>
+          <h3 class="controls-subtitle">Mando <span class="controls-muted">(Xbox / PlayStation)</span></h3>
           <div class="controls-table-wrap"><table class="controls-table"><thead><tr><th>Xbox <span class="controls-muted">(PlayStation)</span></th><th>Acción</th></tr></thead><tbody>
             <tr><td>Stick izq.</td><td>Moverse</td></tr>
             <tr><td>Stick der.</td><td>Apuntar y mirar hacia un lado</td></tr>
@@ -256,7 +271,7 @@
           </tbody></table></div>
         </div>
         <div class="controls-col">
-          <h3 class="controls-subtitle">🎒 Mochila, cofres y tienda</h3>
+          <h3 class="controls-subtitle">Mochila, cofres y tienda</h3>
           <ul class="controls-list">
             <li><strong>Arrastrar:</strong> mover un objeto; soltarlo fuera de la ventana lo tira al suelo.</li>
             <li><strong>Clic derecho:</strong> usar o equipar.</li>
@@ -268,7 +283,7 @@
           </ul>
         </div>
         <div class="controls-col">
-          <h3 class="controls-subtitle">📖 Menús y libro</h3>
+          <h3 class="controls-subtitle">Menús y libro</h3>
           <ul class="controls-list">
             <li><kbd>W</kbd>/<kbd>S</kbd> o <kbd>↑</kbd>/<kbd>↓</kbd> (cruceta o stick): mover la selección.</li>
             <li><kbd>Enter</kbd> / <kbd>Espacio</kbd> / clic (<kbd>A</kbd>): aceptar.</li>
@@ -278,45 +293,47 @@
           </ul>
         </div>
       </div>
-    </article>
+    </details>
 
-    <article id="errores">
-      <h2>Errores y limitaciones de las versiones de prueba</h2>
+    <details id="capillas">
+      <summary>¿Qué precio tiene una bendición?</summary>
+      <p>Cuando encuentres una capilla, puedes rezar y elegir una bendición para el resto de la zona. Piensa en cómo combates antes de aceptar el trato.</p>
+      <dl class="blessings">
+        <dt>Vigilia</dt>
+        <dd>Cada enemigo abatido renueva tus fuerzas, pero los remedios terrenales pierden su eficacia.</dd>
+        <dt>Diezmo</dt>
+        <dd>Mayores riquezas aguardan a quien acepta enfrentarse a adversarios más resistentes.</dd>
+        <dt>Ayuno</dt>
+        <dd>Renuncia a parte de tu fuerza física para fortalecer tu dominio de la magia.</dd>
+      </dl>
+    </details>
+    <details id="errores">
+      <summary>Errores y limitaciones de las versiones de prueba</summary>
       <p>Estas versiones pueden contener errores o incompatibilidades entre partidas guardadas. Consulta las notas de cada publicación para ver las incidencias conocidas y comunica los problemas indicando la versión y los pasos para reproducirlos.</p>
-    </article>
+    </details>
 
-    <article id="sobre">
-      <h2 data-i18n="Sobre SEALSWORN">Sobre SEALSWORN</h2>
-      <p>SEALSWORN es un proyecto personal en desarrollo. Esta página sirve como punto de distribución para las versiones de prueba y como archivo de su evolución.</p>
-    </article>
+    <details id="sobre">
+      <summary>Sobre SEALSWORN</summary>
+      <p>SEALSWORN es un juego de acción y rol en 2D de Farga Studios, desarrollado con MonoGame. La demo incluye la primera zona completa, desde la entrada de las criptas hasta la sala del trono.</p>
+    </details>
   </section>
 </main>
-
-<footer class="footer">
-  <div class="footer-main">
-    <span>SEALSWORN <span class="footer-dash">—</span> <span data-i18n="En desarrollo">En desarrollo</span></span>
-    <span class="footer-thanks">♜ &nbsp; <span data-i18n="Gracias por formar parte de esta aventura">Gracias por formar parte de esta aventura</span></span>
-  </div>
-  <div class="footer-legal">
-    <div class="footer-studio"><img src="assets/images/farga-studios-logo.png" alt="Farga Studios" width="300" height="78" loading="lazy" decoding="async"></div>
-    <p data-i18n="© 2024–2026 Farga Studios — Todos los derechos reservados.">© 2024–2026 Farga Studios — Todos los derechos reservados.</p>
-    <p>SEALSWORN es un desarrollo independiente de Farga Studios. El contenido de esta web no puede reproducirse sin permiso.</p>
+<footer id="redes">
+  <img src="assets/images/farga-studios-logo.png" alt="Farga Studios" width="150" height="39">
+  <p>© 2024–2026 Farga Studios — Todos los derechos reservados.</p>
+  <p>SEALSWORN es un desarrollo independiente de Farga Studios. El contenido de esta web no puede reproducirse sin permiso.</p>
+  <div>
+    <a href="https://x.com/FargaStudios">@FargaStudios</a>
+    <a href="https://github.com/Sealsworn/Downloads">GitHub</a>
+    <a href="legal.html">Aviso legal</a>
+    <a href="privacy.html">Privacidad</a>
+    <a href="terms.html">Términos</a>
   </div>
 </footer>
-
-<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
-<script>
-(function(){
-  const section=document.getElementById("trailer");
-  const nav=document.getElementById("trailer-nav");
-  fetch("assets/videos/Sealsworn_trailer_oficial.mp4",{method:"HEAD"})
-    .then(response=>{if(response.ok && /video|octet-stream/.test(response.headers.get("content-type")||"")){section.hidden=false;nav.hidden=false;}})
-    .catch(()=>{});
-})();
-</script>
-<script src="js/config.js?v=platforms-20261124"></script>
-<script src="js/i18n.js?v=farga-20261211"></script>
-<script src="js/app.js?v=platforms-20261124"></script>
+<script defer src="js/config.js?v=caelmor"></script>
+<script defer src="js/i18n.js?v=codice-1"></script>
+<script defer src="js/app.js?v=codice-1"></script>
+<script async src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
 </body>
 </html>

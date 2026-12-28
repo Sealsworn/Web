@@ -176,10 +176,6 @@
             : (bytes / 1024).toLocaleString(lang() === "en" ? "en-GB" : "es-ES", { maximumFractionDigits: 0 }) + " KB";
     }
 
-    function downloadCount(assets) {
-        return (assets || []).reduce((sum, asset) => sum + (asset.download_count || 0), 0);
-    }
-
     // Etiqueta de cada archivo por su nombre (§9). Vale para los nombres nuevos
     // (SEALSWORN-0.23.0-Android.apk) y los antiguos (Tower-0.18.1i.zip,
     // Sealsworn_Setup_0.22.0.exe). Lo que no reconoce se enseña con su nombre.
@@ -200,84 +196,49 @@
 
     // Mostrar la última Release.
     function setLatest(r) {
-        $("latest-phase").textContent = phase(r.name);
-        $("latest-version").textContent = version(r);
+        $("release-status").hidden = true;
+        const label = phase(r.name) + " " + version(r);
+        $("version-link").textContent = label;
+        $("latest-phase").textContent = label;
+        $("latest-title").textContent = title(r);
+        $("latest-date").textContent = t("Publicado el ", "Published on ") + date(r.published_at || r.created_at);
+        $("build-label").textContent = label + " · " + title(r);
+        document.querySelector(".current-release").hidden = false;
 
-        $("latest-title").textContent =
-            title(r) || "Versión de pruebas de SEALSWORN";
-
-        $("latest-date").textContent =
-            t("Publicado el ", "Published on ") + date(r.published_at || r.created_at);
-
-        const files = r.assets || [];
-        const installer = files.find(a => /\.exe$/i.test(a.name) && /setup|install|instal|sealsworn/i.test(a.name))
-            || files.find(a => /\.exe$/i.test(a.name));
-        // El ZIP portátil es de Windows: no confundirlo con un ZIP de Linux o macOS.
-        const portable = files.find(a => /\.zip$/i.test(a.name) && !/linux|macos/i.test(a.name));
-        const apk = files.find(a => /\.apk$/i.test(a.name));
-        // El botón grande nunca es el APK: si no hay nada de Windows, lleva a GitHub.
-        const primary = installer || portable || files.find(a => a !== apk);
-        const alternatives = $("download-alternatives");
-        alternatives.replaceChildren();
-        alternatives.hidden = true;
-
-        const main = $("latest-download");
-        main.href = primary ? primary.browser_download_url : r.html_url;
-        main.target = "_blank";
-        main.rel = "noopener";
-        main.classList.remove("disabled");
-        main.removeAttribute("aria-disabled");
-        main.replaceChildren();
-        const arrow = document.createElement("span");
-        arrow.textContent = "↓";
-        main.append(arrow, document.createTextNode(
-            installer ? t(" DESCARGAR INSTALADOR (.EXE)"," DOWNLOAD INSTALLER (.EXE)") :
-            portable ? t(" DESCARGAR VERSIÓN PORTABLE (.ZIP)"," DOWNLOAD PORTABLE VERSION (.ZIP)") :
-            t(" VER DESCARGAS EN GITHUB"," VIEW DOWNLOADS ON GITHUB")
-        ));
-
-        if (installer && portable) {
+        const platform = file => {
+            if (/\.apk$/i.test(file.name)) return "android";
+            if (/\.(exe|zip)$/i.test(file.name) && !/linux|macos/i.test(file.name)) return "windows";
+            return "";
+        };
+        const rank = file => platform(file) === "windows" ? (/\.exe$/i.test(file.name) ? 0 : 1)
+            : platform(file) === "android" ? 2 : 3;
+        const files = [...(r.assets || [])].sort((a,b) => rank(a) - rank(b));
+        for (const id of ["windows", "android"]) {
+            $(id).hidden = !files.some(file => platform(file) === id);
+        }
+        $("files").replaceChildren();
+        for (const file of files) {
             const link = document.createElement("a");
-            link.className = "portable-download";
-            link.href = portable.browser_download_url;
+            link.href = file.browser_download_url;
             link.target = "_blank";
             link.rel = "noopener";
-            link.textContent = t("↓ Descargar versión portable (.zip)","↓ Download portable version (.zip)");
-            const meta = document.createElement("span");
-            meta.className = "portable-download-meta";
-            meta.textContent = fileSize(portable.size) + " · " + downloadLabel(portable.download_count || 0);
-            alternatives.append(Object.assign(document.createElement("span"), { className: "download-alt" }));
-            alternatives.lastChild.append(link, " ", meta);
-            alternatives.hidden = false;
+            link.title = file.name;
+            const os = platform(file);
+            if (os) link.append($(os).querySelector("svg").cloneNode(true));
+            const name = document.createElement("span");
+            name.textContent = (os === "windows" ? "Windows · " : "") + assetLabel(file);
+            const meta = document.createElement("small");
+            meta.textContent = fileSize(file.size) + " · " + downloadLabel(file.download_count || 0);
+            name.append(meta);
+            link.append(name, document.querySelector(".red svg").cloneNode(true));
+            $("files").append(link);
         }
 
-        // Descarga de Android, con su etiqueta, debajo de la de Windows.
-        if (apk) {
-            const link = document.createElement("a");
-            link.className = "portable-download";
-            link.href = apk.browser_download_url;
-            link.target = "_blank";
-            link.rel = "noopener";
-            link.textContent = t("↓ Descargar para Android (.apk)", "↓ Download for Android (.apk)");
-            const meta = document.createElement("span");
-            meta.className = "portable-download-meta";
-            meta.textContent = fileSize(apk.size) + " · " + downloadLabel(apk.download_count || 0);
-            alternatives.append(Object.assign(document.createElement("span"), { className: "download-alt" }));
-            alternatives.lastChild.append(link, " ", meta);
-            alternatives.hidden = false;
-        }
-
-        $("latest-size").textContent = primary
-            ? fileSize(primary.size) + " · " + downloadLabel(primary.download_count || 0)
-            : "";
-
-        // Notas de la versión (Markdown) — <details> empieza cerrado
         const notesWrap = $("latest-notes");
         const notesBody = $("notes-body");
 
         if (r.body && r.body.trim()) {
             notesWrap.hidden = false;
-            notesWrap.open = false;
             notesBody.innerHTML = renderMarkdown(r.body);
         } else {
             notesWrap.hidden = true;
@@ -291,37 +252,31 @@
         let root = $("release-list");
         let older = rs.slice(1);
         let showAll = $("show-all-releases");
-        let expanded = false;
+        let expanded = showAll.getAttribute("aria-expanded") === "true";
         const renderRows = () => {
+            const openRows = new Set([...root.querySelectorAll(".open")].map(row => row.dataset.version));
             root.replaceChildren();
             const visible = expanded ? older : older.slice(0, 5);
-            visible.forEach(r => appendReleaseRow(root, r));
+            visible.forEach(r => appendReleaseRow(root, r, openRows.has(version(r))));
             showAll.hidden = older.length <= 5;
             showAll.textContent = expanded ? t("Ver menos versiones","Show fewer versions") : t("Ver todas las versiones","View all versions");
             showAll.setAttribute("aria-expanded", String(expanded));
         };
         showAll.onclick = () => { expanded = !expanded; renderRows(); };
-        if (older.length) { renderRows(); return; }
-
-        if (!older.length) {
-            root.innerHTML =
-                '<div class="empty-state">Todavía no hay versiones anteriores.</div>';
-            return;
-        }
-
-        root.innerHTML = "";
-
+        renderRows();
     }
 
-    function appendReleaseRow(root, r) {
+    function appendReleaseRow(root, r, isOpen) {
             let row = document.createElement("article");
             row.className = "release-row";
+            row.dataset.version = version(r);
+            row.classList.toggle("open", isOpen);
 
             let b = document.createElement("button");
 
             b.className = "release-summary";
             b.type = "button";
-            b.setAttribute("aria-expanded", "false");
+            b.setAttribute("aria-expanded", String(isOpen));
 
             b.innerHTML = `
                 <span class="phase-pill">${phase(r.name)}</span>
@@ -332,7 +287,7 @@
                 <span class="release-date">
                     ${t("Publicado el ","Published on ")}${date(r.published_at || r.created_at)}
                 </span>
-                <span class="chevron">⌄</span>
+                <span class="chevron" aria-hidden="true">+</span>
             `;
 
             let d = document.createElement("div");
@@ -397,23 +352,10 @@
 
     // Cargar Releases desde GitHub.
     async function init() {
-        $("github-link").href =
-            repo && !repo.includes("TU_USUARIO")
-                ? "https://github.com/" + repo
-                : "https://github.com";
-
-        if (!repo || repo.includes("TU_USUARIO")) {
-            $("load-error").hidden = false;
-
-            $("load-error").textContent =
-                "Configura GITHUB_REPO en js/config.js para conectar las Releases.";
-
-            return;
-        }
-
         try {
-            let res = await fetch(
-                "https://api.github.com/repos/" + repo + "/releases?per_page=100"
+            const res = await fetch(
+                "https://api.github.com/repos/" + repo + "/releases?per_page=100",
+                { signal: AbortSignal.timeout(10000) }
             );
 
             if (!res.ok) {
@@ -434,11 +376,7 @@
             rs.sort(compareVersions);
 
             if (!rs.length) {
-                $("load-error").hidden = false;
-
-                $("load-error").textContent =
-                    "Todavía no hay Releases publicadas en este repositorio.";
-
+                $("release-status").textContent = "Aún no hay versiones públicas.";
                 return;
             }
 
@@ -449,19 +387,10 @@
             // El resto aparecerá en el historial.
             list(rs);
 
-        } catch (e) {
-            $("load-error").hidden = false;
-
-            $("load-error").replaceChildren(
-                document.createTextNode("No se han podido cargar las versiones. "),
-                Object.assign(document.createElement("a"), {
-                    href: "https://github.com/" + repo + "/releases",
-                    textContent: "Consultar las descargas en GitHub",
-                    target: "_blank", rel: "noopener"
-                })
-            );
-
-            console.error(e);
+        } catch (error) {
+            // Si GitHub no responde, siguen disponibles los enlaces directos a Releases.
+            $("release-status").textContent = "No hemos podido consultar la última versión. Puedes ver los archivos en GitHub.";
+            console.warn("GitHub Releases", error);
         }
     }
 
@@ -471,14 +400,27 @@
         const gallery = document.getElementById("capturas");
         const grid = document.getElementById("gallery-grid");
         const toggle = document.getElementById("gallery-toggle");
-        const status = document.getElementById("gallery-status");
         const viewer = document.getElementById("shot-viewer");
         const viewerImg = document.getElementById("shot-viewer-img");
         const viewerTitle = document.getElementById("shot-viewer-title");
         const viewerCount = document.getElementById("shot-viewer-count");
         if (!gallery || !grid || !viewer || !viewerImg) return;
 
-        const fallback = [{"full":"assets/images/capturas/01_torbellino_cementerio.webp","thumb":"assets/images/capturas/01_torbellino_cementerio_640.webp","alt":"Ataque giratorio en el cementerio","title":"Torbellino en el cementerio"},{"full":"assets/images/capturas/02_nova_circulo_nigromante.webp","thumb":"assets/images/capturas/02_nova_circulo_nigromante_640.webp","alt":"Hechizo de nova en el círculo del nigromante","title":"Nova en el círculo del nigromante"},{"full":"assets/images/capturas/03_lluvia_flechas_galeria.webp","thumb":"assets/images/capturas/03_lluvia_flechas_galeria_640.webp","alt":"Ataque de lluvia de flechas en una galería","title":"Lluvia de flechas"},{"full":"assets/images/capturas/04_rayo_mausoleo.webp","thumb":"assets/images/capturas/04_rayo_mausoleo_640.webp","alt":"Hechizo de rayo en el mausoleo","title":"Rayo en el mausoleo"},{"full":"assets/images/capturas/05_gran_entrada.webp","thumb":"assets/images/capturas/05_gran_entrada_640.webp","alt":"Gran entrada de la mazmorra","title":"La gran entrada"},{"full":"assets/images/capturas/06_gran_nigromante_primer_plano.webp","thumb":"assets/images/capturas/06_gran_nigromante_primer_plano_640.webp","alt":"Primer plano del Gran Nigromante","title":"El Gran Nigromante"},{"full":"assets/images/capturas/07_rey_esqueleto_primer_plano.webp","thumb":"assets/images/capturas/07_rey_esqueleto_primer_plano_640.webp","alt":"Primer plano del Rey Esqueleto","title":"El Rey Esqueleto"}];
+        const titles = {
+            "01_torbellino_cementerio": "Torbellino en el cementerio",
+            "02_nova_circulo_nigromante": "Nova en el círculo del nigromante",
+            "03_lluvia_flechas_galeria": "Lluvia de flechas",
+            "04_rayo_mausoleo": "Rayo en el mausoleo",
+            "05_gran_entrada": "La gran entrada",
+            "06_gran_nigromante_primer_plano": "El Gran Nigromante",
+            "07_rey_esqueleto_primer_plano": "El Rey Esqueleto",
+            "combate": "Combate",
+            "hechizos": "Hechizos",
+            "inventario": "Inventario",
+            "jefe": "Jefe",
+            "menu": "Menú",
+            "tienda": "Tienda"
+        };
         const root = "assets/images/capturas/";
         const api = "https://api.github.com/repos/Sealsworn/Web/contents/" + root + "?ref=main";
         let shots = [];
@@ -501,7 +443,7 @@
             current = (index + shots.length) % shots.length;
             const shot = shots[current];
             viewerImg.src = shot.full;
-            viewerImg.alt = shot.alt;
+            viewerImg.alt = i18n().t(shot.alt);
             viewerTitle.textContent = shot.title;
             viewerCount.textContent = (current + 1) + " / " + shots.length;
             preload(current - 1);
@@ -510,10 +452,10 @@
         const render = () => {
             grid.replaceChildren();
             const visible = expanded ? shots : shots.slice(0, 4);
-            visible.forEach((shot, index) => {
+            visible.forEach(shot => {
                 const button = document.createElement("button");
                 button.type = "button";
-                button.className = "shot" + (index === 0 ? " shot-wide" : "");
+                button.className = "shot";
                 const img = document.createElement("img");
                 img.src = shot.thumb;
                 img.alt = shot.alt;
@@ -532,14 +474,17 @@
                 grid.append(button);
             });
             toggle.hidden = shots.length <= 4;
-            toggle.textContent = expanded ? "Ver menos capturas" : "Ver todas las capturas (" + shots.length + ")";
+            toggle.textContent = expanded ? t("Ver menos capturas", "Show fewer screenshots") : t("Ver todas las capturas", "View all screenshots") + " (" + shots.length + ")";
             toggle.setAttribute("aria-expanded", String(expanded));
             gallery.hidden = !shots.length;
         };
+        document.addEventListener("sealsworn:language", () => {
+            if (shots.length) render();
+        });
         toggle.addEventListener("click", () => {
             expanded = !expanded;
             render();
-            if (!expanded) gallery.scrollIntoView({ behavior:"smooth", block:"start" });
+            if (!expanded) gallery.scrollIntoView({ block:"start" });
         });
         viewer.querySelector(".shot-viewer-prev").addEventListener("click", () => show(current - 1));
         viewer.querySelector(".shot-viewer-next").addEventListener("click", () => show(current + 1));
@@ -562,31 +507,134 @@
             if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.25) show(current + (dx < 0 ? 1 : -1));
         }, { passive:true });
 
-        gallery.hidden = false;
-        status.textContent = "Cargando capturas…";
+        const fromName = name => {
+            const title = Object.hasOwn(titles, name) ? titles[name] : titleFromName(name);
+            return {full:root + name + ".webp", thumb:root + name + "_640.webp", title, alt:title};
+        };
+        shots = Object.keys(titles).map(fromName);
+        render();
         fetch(api, { headers:{ Accept:"application/vnd.github+json" } })
-            .then(res => { if (!res.ok) throw new Error("GitHub API " + res.status); return res.json(); })
+            .then(res => { if (!res.ok) throw Error(res.status); return res.json(); })
             .then(files => {
-                if (!Array.isArray(files)) throw new Error("Listado inválido");
                 const names = new Set(files.filter(f => f.type === "file").map(f => f.name));
-                const entries = [...names].filter(n => /\.webp$/i.test(n) && !/_640\.webp$/i.test(n) && names.has(n.replace(/\.webp$/i, "_640.webp")));
+                const entries = [...names].filter(n => /_640\.webp$/i.test(n) && names.has(n.replace(/_640\.webp$/i, ".webp")));
                 entries.sort((a,b) => a.localeCompare(b, "es", {numeric:true}));
-                shots = entries.map(n => {
-                    const title = titleFromName(n.replace(/\.webp$/i, ""));
-                    return { full:root+n, thumb:root+n.replace(/\.webp$/i,"_640.webp"), title, alt:"Captura de SEALSWORN: "+title };
-                });
-                if (!shots.length) throw new Error("No se encontraron parejas de capturas");
-                status.textContent = "";
-                render();
+                if (entries.length && !viewer.open) {
+                    shots = entries.map(n => fromName(n.replace(/_640\.webp$/i, "")));
+                    render();
+                }
             })
-            .catch(error => {
-                console.warn("No se pudo actualizar la galería automáticamente:", error);
-                shots = fallback;
-                status.textContent = "Mostrando capturas disponibles. Las nuevas aparecerán cuando vuelva a estar disponible GitHub.";
-                render();
-            });
+            .catch(error => console.warn("Galería local", error));
     }
 
+    function initNavigation() {
+        const links = [...$("navigation").querySelectorAll("a")];
+        const menu = $("menu");
+        const toggle = open => {
+            menu.setAttribute("aria-expanded", String(open));
+            $("navigation").classList.toggle("open", open);
+        };
+        document.addEventListener("click", event => {
+            toggle(menu.contains(event.target) && menu.getAttribute("aria-expanded") !== "true");
+        });
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+                toggle(false);
+                menu.focus();
+            }
+        });
+        const update = () => {
+            const current = links.filter(a => document.querySelector(a.hash).getBoundingClientRect().top < innerHeight * .35).pop() || links[0];
+            const active = innerHeight + scrollY >= document.documentElement.scrollHeight - 2 ? links.at(-1) : current;
+            if (active.hasAttribute("aria-current")) return;
+            links.forEach(a => a.removeAttribute("aria-current"));
+            active.setAttribute("aria-current", "location");
+        };
+        window.addEventListener("scroll", update, {passive:true});
+        update();
+
+        function openDialog(dialog) {
+            dialog.showModal();
+            dialog.querySelector("video")?.play().catch(() => {});
+        }
+        for (const link of document.querySelectorAll('[aria-haspopup="dialog"]')) {
+            link.addEventListener("click", event => {
+                event.preventDefault();
+                openDialog(document.querySelector(link.hash));
+            });
+        }
+        for (const dialog of [$("trailer"), $("descargas")]) {
+            dialog.querySelector(".close").addEventListener("click", () => dialog.close());
+            dialog.addEventListener("click", event => {
+                if (event.target !== dialog) return;
+                const box = dialog.getBoundingClientRect();
+                if (event.clientX < box.left || event.clientX > box.right ||
+                    event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+            });
+            dialog.addEventListener("close", () => {
+                dialog.querySelector("video")?.pause();
+                if (location.hash === "#" + dialog.id) history.replaceState(null, "", location.href.split("#")[0]);
+            });
+        }
+        function deepLink() {
+            const target = $(location.hash.slice(1));
+            if (target?.matches("#trailer,#descargas") && !target.open) openDialog(target);
+            if (target?.matches("details")) {
+                target.open = true;
+                target.scrollIntoView();
+            }
+        }
+        window.addEventListener("hashchange", deepLink);
+        deepLink();
+    }
+
+    // Si los scripts del CDN terminan después de la API, dar formato a las notas.
+    window.addEventListener("load", () => {
+        if (currentReleases && typeof marked !== "undefined" && typeof DOMPurify !== "undefined" &&
+            document.querySelector(".markdown-body > pre[style]")) {
+            setLatest(currentReleases[0]);
+            list(currentReleases);
+        }
+    });
+    function initCodex() {
+        const list = document.querySelector(".codex-tabs");
+        const tabs = [...list.querySelectorAll("button")];
+        const pages = tabs.map(tab => $(tab.getAttribute("aria-controls")));
+
+        function select(index) {
+            tabs.forEach((tab, i) => {
+                tab.setAttribute("aria-selected", String(i === index));
+                tab.tabIndex = i === index ? 0 : -1;
+                pages[i].hidden = i !== index;
+            });
+        }
+
+        tabs.forEach((tab, i) => {
+            const page = pages[i];
+            page.setAttribute("role", "tabpanel");
+            page.setAttribute("aria-labelledby", tab.id);
+            page.tabIndex = 0;
+            tab.addEventListener("click", () => select(i));
+            tab.addEventListener("keydown", event => {
+                const keys = {
+                    ArrowLeft: (i + tabs.length - 1) % tabs.length,
+                    ArrowRight: (i + 1) % tabs.length,
+                    Home: 0,
+                    End: tabs.length - 1
+                };
+                if (!Object.hasOwn(keys, event.key)) return;
+                event.preventDefault();
+                const index = keys[event.key];
+                select(index);
+                tabs[index].focus();
+            });
+        });
+        select(0);
+        list.hidden = false;
+    }
+
+    initCodex();
+    initNavigation();
     initGallery();
     init();
 })();

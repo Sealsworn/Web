@@ -1,11 +1,11 @@
 # SEALSWORN — Sitio web oficial
 
 > **Todo juramento tiene un precio.**  
-> *Every oath comes at a price.*
+> *Every oath demands its price.*
 
 **SEALSWORN** es un juego independiente de acción y rol en 2D, ambientado en un mundo de fantasía medieval oscura. Explora una fortaleza llena de peligros, enfréntate a sus enemigos y descubre sus secretos.
 
-**[🌐 Web oficial](https://sealsworn.pages.dev/)** · **[⚔️ Descargar para Windows](https://sealsworn.pages.dev/#inicio)** · **[𝕏 Novedades en X](https://x.com/FargaStudios)**
+**[🌐 Web oficial](https://sealsworn.pages.dev/)** · **[⚔️ Descargar para Windows y Android](https://sealsworn.pages.dev/#inicio)** · **[𝕏 Novedades en X](https://x.com/FargaStudios)**
 
 ## Acerca de este repositorio
 
@@ -18,9 +18,13 @@ Este repositorio contiene **el código de la web pública**, no el código fuent
 
 ## Probar SEALSWORN
 
-Visita la [web oficial](https://sealsworn.pages.dev/) para descargar la versión de desarrollo más reciente para Windows. Según la versión, puedes elegir el **instalador (.exe)** o la **versión portable (.zip)**. Consulta las notas de cada lanzamiento para conocer novedades y posibles incidencias.
+En la [web oficial](https://sealsworn.pages.dev/), pulsa **Descargar gratis** y elige uno de los archivos disponibles para la versión actual. Windows admite **instalador (.exe)** y **versión portable (.zip)**. Android utiliza un **APK**. Consulta las notas de cada lanzamiento para conocer novedades y posibles incidencias.
 
 El juego sigue en desarrollo: las funciones y el contenido pueden cambiar.
+
+## Vista previa local
+
+Abre `index.html` en un navegador moderno. El tráiler, las capturas y las fuentes están incluidos. La consulta de versiones, los enlaces de descarga y el formato enriquecido de las notas requieren conexión. Si la API falla, la página ofrece acceso directo a GitHub Releases.
 
 ## Tecnología de la web
 

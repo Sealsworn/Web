@@ -1,0 +1,28 @@
+@font-face {
+  font-family: "Sealsworn Display";
+  src: url("../assets/fonts/SealswornDisplay.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sealsworn Text";
+  src: url("../assets/fonts/SealswornText-Regular.woff2?v=b2486ddb84") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sealsworn Text";
+  src: url("../assets/fonts/SealswornText-Semibold.woff2?v=fe42b02cf3") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  --display: "Sealsworn Display", Georgia, serif;
+  --text: "Sealsworn Text", Georgia, serif;
+  font-synthesis-weight: none;
+}
+
+strong, b, th { font-weight: 600 }
