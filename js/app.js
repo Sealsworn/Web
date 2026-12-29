@@ -395,7 +395,7 @@
     }
 
     // Galería automática: cualquier pareja nombre.webp + nombre_640.webp
-    // subida a assets/images/capturas aparece sin modificar la web.
+    // subida a la carpeta de la versión aparece sin modificar la web.
     function initGallery() {
         const gallery = document.getElementById("capturas");
         const grid = document.getElementById("gallery-grid");
@@ -407,21 +407,20 @@
         if (!gallery || !grid || !viewer || !viewerImg) return;
 
         const titles = {
-            "01_torbellino_cementerio": "Torbellino en el cementerio",
-            "02_nova_circulo_nigromante": "Nova en el círculo del nigromante",
-            "03_lluvia_flechas_galeria": "Lluvia de flechas",
-            "04_rayo_mausoleo": "Rayo en el mausoleo",
-            "05_gran_entrada": "La gran entrada",
-            "06_gran_nigromante_primer_plano": "El Gran Nigromante",
-            "07_rey_esqueleto_primer_plano": "El Rey Esqueleto",
-            "combate": "Combate",
-            "hechizos": "Hechizos",
-            "inventario": "Inventario",
-            "jefe": "Jefe",
-            "menu": "Menú",
-            "tienda": "Tienda"
+            "01_banda": "Tu banda, lista para el combate.",
+            "02_rey_esqueleto": "Todos contra el Rey Esqueleto.",
+            "03_batalla_interfaz": "Pelea junto a tus aliados.",
+            "04_gran_nigromante": "Esquiva las almas del Gran Nigromante.",
+            "05_rey_invoca": "El Rey llama a su escolta.",
+            "06_abominacion": "La Abominación rompe el suelo.",
+            "07_sanador": "El Sanador te mantiene en pie.",
+            "08_arco": "Una lluvia de flechas.",
+            "09_mercado_cautivos": "Algunos juramentos se compran.",
+            "10_magia_biblioteca": "Magia en la biblioteca prohibida.",
+            "11_menu_aliados": "Tres grupos. Un líder.",
+            "12_brujo_de_fuego": "Las llamas del Brujo de Fuego."
         };
-        const root = "assets/images/capturas/";
+        const root = "assets/images/capturas/0.25/";
         const api = "https://api.github.com/repos/Sealsworn/Web/contents/" + root + "?ref=main";
         let shots = [];
         let expanded = false;
@@ -444,7 +443,7 @@
             const shot = shots[current];
             viewerImg.src = shot.full;
             viewerImg.alt = i18n().t(shot.alt);
-            viewerTitle.textContent = shot.title;
+            viewerTitle.textContent = i18n().t(shot.title);
             viewerCount.textContent = (current + 1) + " / " + shots.length;
             preload(current - 1);
             preload(current + 1);
@@ -458,7 +457,7 @@
                 button.className = "shot";
                 const img = document.createElement("img");
                 img.src = shot.thumb;
-                img.alt = shot.alt;
+                img.alt = "";
                 img.width = 640;
                 img.height = 360;
                 img.loading = "lazy";

@@ -1,6 +1,18 @@
 (() => {
   "use strict";
   const translations = {
+  "Tu banda, lista para el combate.": "Your warband, ready to fight.",
+  "Todos contra el Rey Esqueleto.": "All against the Skeleton King.",
+  "Pelea junto a tus aliados.": "Fight alongside your allies.",
+  "Esquiva las almas del Gran Nigromante.": "Dodge the Grand Necromancer's souls.",
+  "El Rey llama a su escolta.": "The King calls his escort.",
+  "La Abominación rompe el suelo.": "The Abomination shatters the floor.",
+  "El Sanador te mantiene en pie.": "The Healer keeps you standing.",
+  "Una lluvia de flechas.": "A volley of arrows.",
+  "Algunos juramentos se compran.": "Some oaths are bought.",
+  "Magia en la biblioteca prohibida.": "Magic in the forbidden library.",
+  "Tres grupos. Un líder.": "Three groups. One leader.",
+  "Las llamas del Brujo de Fuego.": "The Fire Warlock's flames.",
   "Un padre escribe a su hermano sobre su hija, antes de la Gran Guerra": "A father writing to his brother about his daughter before the Great War",
   "El sello que ha contenido al Caos durante siglos se debilita. Nadie ha regresado de las expediciones anteriores. Esta vez, la orden de entrar en la fortaleza de Vharun lleva tu nombre.": "The seal that has held Chaos at bay for centuries is weakening. No one has returned from the earlier expeditions. This time, the orders to enter Vharun’s fortress bear your name.",
   "Ábrete paso con la espada, derriba a los arqueros con tu arco o lanza hechizos con el grimorio. En la demo gratuita puedes explorar las criptas hasta la sala del trono y enfrentarte al Rey de los Muertos.": "Cut a path with your sword, pick off archers with your bow, or cast spells from your grimoire. In the free demo, you can explore the crypts all the way to the throne room and face the King of the Dead.",
