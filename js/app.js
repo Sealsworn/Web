@@ -176,18 +176,15 @@
             : (bytes / 1024).toLocaleString(lang() === "en" ? "en-GB" : "es-ES", { maximumFractionDigits: 0 }) + " KB";
     }
 
-    // Etiqueta de cada archivo por su nombre (§9). Vale para los nombres nuevos
-    // (SEALSWORN-0.23.0-Android.apk) y los antiguos (Tower-0.18.1i.zip,
-    // Sealsworn_Setup_0.22.0.exe). Lo que no reconoce se enseña con su nombre.
-    function assetLabel(a) {
-        const n = a.name || "";
-        const arch = (n.match(/-(arm64|armv7)\b/i) || [])[1];
-        if (/\.apk$/i.test(n)) return "Android (.apk)" + (arch ? " " + arch : "");
-        if (/\.exe$/i.test(n)) return t("Instalador (.exe)", "Installer (.exe)");
-        if (/\.zip$/i.test(n) && /linux/i.test(n)) return "Linux (.zip)";
-        if (/\.zip$/i.test(n) && /macos/i.test(n)) return "macOS (.zip)";
-        if (/\.zip$/i.test(n)) return t("Versión portable (.zip)", "Portable version (.zip)");
-        return n;
+    // Los paquetes de código fuente y licencias siguen disponibles en GitHub.
+    function isGameDownload({ name }) {
+        return /^SEALSWORN-.*(?:Setup\.exe|Portable\.zip|Android\.apk)$/.test(name);
+    }
+
+    function assetLabel({ name }) {
+        if (name.endsWith("Setup.exe")) return t("Instalador (.exe)", "Installer (.exe)");
+        if (name.endsWith("Portable.zip")) return t("Versión portable (.zip)", "Portable version (.zip)");
+        return "Android (.apk)";
     }
 
     function downloadLabel(count) {
@@ -205,14 +202,9 @@
         $("build-label").textContent = label + " · " + title(r);
         document.querySelector(".current-release").hidden = false;
 
-        const platform = file => {
-            if (/\.apk$/i.test(file.name)) return "android";
-            if (/\.(exe|zip)$/i.test(file.name) && !/linux|macos/i.test(file.name)) return "windows";
-            return "";
-        };
-        const rank = file => platform(file) === "windows" ? (/\.exe$/i.test(file.name) ? 0 : 1)
-            : platform(file) === "android" ? 2 : 3;
-        const files = [...(r.assets || [])].sort((a,b) => rank(a) - rank(b));
+        const platform = file => file.name.endsWith("Android.apk") ? "android" : "windows";
+        const rank = file => file.name.endsWith("Setup.exe") ? 0 : platform(file) === "windows" ? 1 : 2;
+        const files = [...r.assets].sort((a,b) => rank(a) - rank(b));
         for (const id of ["windows", "android"]) {
             $(id).hidden = !files.some(file => platform(file) === id);
         }
@@ -370,7 +362,10 @@
             }
 
             // Eliminar borradores.
-            rs = rs.filter(r => !r.draft);
+            rs = rs.filter(r => !r.draft).map(r => ({
+                ...r,
+                assets: (r.assets || []).filter(isGameDownload)
+            }));
 
             // ORDENAR NUMÉRICAMENTE DE MAYOR A MENOR.
             rs.sort(compareVersions);

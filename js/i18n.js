@@ -1,6 +1,7 @@
 (() => {
   "use strict";
   const translations = {
+  "Ver en YouTube": "Watch on YouTube",
   "Tu banda, lista para el combate.": "Your warband, ready to fight.",
   "Todos contra el Rey Esqueleto.": "All against the Skeleton King.",
   "Pelea junto a tus aliados.": "Fight alongside your allies.",
